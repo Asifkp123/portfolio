@@ -174,7 +174,7 @@ const Hero = () => {
         {/* Floating Elements */}
         <motion.div
           className="absolute -top-10 -left-10 w-20 h-20 glass rounded-full blur-sm"
-          animate={{
+          animate={{  
             y: [0, -20, 0],
             rotate: [0, 180, 360],
           }}
