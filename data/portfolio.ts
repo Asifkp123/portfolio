@@ -157,8 +157,8 @@ export const portfolioData = {
       sourceUrl: "#"
     },
     {
-      title: "AIWEL - Healthcare & Wellness App",
-      description: "Health tracking app with a native Wear OS companion, built with Flutter, Clean Architecture and Firebase.",
+      title: "Maalagha - Proactive Intelligent Care App",
+      description: "Health tracking app with a native Wear OS companion, built with Flutter, Clean Architecture and Firebase. Live on the App Store.",
       highlights: [
         "Vitals tracking: heart rate, SpO2, steps and sleep",
         "Medicine reminders and Health Connect sync",
@@ -167,8 +167,8 @@ export const portfolioData = {
       ],
       technologies: ["Flutter", "Dart", "Kotlin", "Jetpack Compose", "Wear OS", "Health Connect", "Firebase", "Dio"],
       category: "personal",
-      image: "",
-      demoUrl: "#",
+      image: "projects/maalagha.webp",
+      demoUrl: "https://apps.apple.com/in/app/maalagha/id6758064986",
       sourceUrl: "#"
     },
     {
