@@ -10,8 +10,8 @@ const About = () => {
   const isInView = useInView(sectionRef, { once: true, margin: '-100px' })
 
   const metrics = [
-    { label: 'Years of Experience', value: '3' },
-    { label: 'Projects Completed', value: '10+' },
+    { label: 'Years of Experience', value: '4' },
+    { label: 'Projects Completed', value: '15+' },
     { label: 'Core Expertise', value: 'Cross-Platform\nDevelopment' },
   ]
 
@@ -89,7 +89,7 @@ const About = () => {
               <span className="text-gradient">{portfolioData.profession}</span>
             </h2>
             <p className="text-tertiary text-lg leading-relaxed mb-8">
-              A dedicated Flutter developer with a passion for creating beautiful, high-performance cross-platform applications. I specialize in building intuitive and engaging user experiences from concept to deployment.
+              I build mobile apps and web platforms end to end, from the first Figma screen to the App Store and Play Store listing. Over 4 years I've shipped apps for bakeries, charities, logistics firms, rest houses and orphanages across Kerala and the UAE.
             </p>
           </motion.div>
         </motion.div>
@@ -131,10 +131,10 @@ const About = () => {
           </h3>
           <div className="space-y-6 text-secondary leading-relaxed">
             <p className="text-lg">
-              I thrive on turning complex problems into elegant, user-friendly solutions. My journey into mobile development started with a fascination for seamless digital interactions, which led me to master Flutter and Dart. I have a proven track record of shipping high-quality apps and collaborating effectively with cross-functional teams to deliver outstanding products.
+              I started with Flutter in 2022 and have been building production apps at Spine Codes ever since. That includes Baan Bakery on the App Store, Takatuf Qurthuba on Google Play, and Goodsway, a logistics platform with live vehicle tracking. Alongside that I design and build for clients through LeadCapp: booking apps like PURVAJ, deal marketplaces like Cravitty, the AOCIK web app for 500+ charitable homes, and the LeadCapp website itself.
             </p>
             <p className="text-lg">
-              Beyond coding, I'm passionate about clean architecture and test-driven development, ensuring that the applications I build are not only beautiful but also robust and scalable. I am always eager to learn new technologies and improve my craft.
+              Most of my work is the hard middle of an app: role-based access, payments with proper failure and retry states, maps and location, real-time Firebase data, push notifications, and even native Wear OS with Kotlin when Flutter isn't enough. I care about clean architecture and UI that feels simple, so the people using it, whether a receptionist closing the day's cash or a donor sponsoring a meal, never have to think about it.
             </p>
           </div>
           <motion.a

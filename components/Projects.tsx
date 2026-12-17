@@ -46,7 +46,10 @@ const ProjectCard = ({ project, index }: { project: typeof portfolioData.project
     setGradientPos({ x: 50, y: 50 })
   }
 
-  const isPersonal = project.category === 'personal'
+  const badge =
+    project.category === 'studio' ? 'Studio / Client'
+      : project.category === 'personal' ? 'Personal Project'
+      : 'Company Project'
 
   return (
     <motion.div
@@ -74,28 +77,50 @@ const ProjectCard = ({ project, index }: { project: typeof portfolioData.project
 
       {/* Content */}
       <div className="relative z-10" style={{ transform: 'translateZ(50px)' }}>
+        {project.image && (
+          <div className="-mx-6 -mt-6 sm:-mx-8 sm:-mt-8 mb-6 h-60 sm:h-64 overflow-hidden rounded-t-2xl bg-gradient-to-b from-white/10 to-white/[0.02] border-b border-white/10 flex items-end justify-center pt-6">
+            {/* eslint-disable-next-line @next/next/no-img-element */}
+            <img
+              src={project.image}
+              alt={`${project.title} screenshot`}
+              loading="lazy"
+              className="max-h-full max-w-[88%] object-contain object-top rounded-t-xl shadow-2xl shadow-black/50 transition-transform duration-500 group-hover:scale-[1.03]"
+            />
+          </div>
+        )}
         {/* Category Badge */}
         <div className="flex items-center gap-2 mb-3">
           <span
-            className={`px-3 py-1 rounded-full text-xs font-semibold ${isPersonal
-                ? 'bg-zinc-500/20 text-zinc-300 border border-zinc-500/30'
-                : 'bg-white/20 text-white border border-white/30'
+            className={`px-3 py-1 rounded-full text-xs font-semibold ${project.category === 'company'
+                ? 'bg-white/20 text-white border border-white/30'
+                : 'bg-zinc-500/20 text-zinc-300 border border-zinc-500/30'
               }`}
           >
-            {isPersonal ? 'Personal Project' : 'Company Project'}
+            {badge}
           </span>
         </div>
 
         <motion.h3
-          className="text-2xl sm:text-3xl font-bold mb-4 text-gradient"
+          className="text-xl sm:text-2xl font-bold mb-3 text-gradient"
           animate={isHovered ? { scale: 1.05 } : { scale: 1 }}
         >
           {project.title}
         </motion.h3>
 
-        <p className="text-secondary mb-6 leading-relaxed">
+        <p className="text-secondary mb-4 leading-relaxed">
           {project.description}
         </p>
+
+        {project.highlights?.length > 0 && (
+          <ul className="mb-6 space-y-2">
+            {project.highlights.map((h) => (
+              <li key={h} className="flex gap-2 text-sm text-tertiary leading-relaxed">
+                <span className="mt-2 h-1.5 w-1.5 flex-none rounded-full bg-white/50" />
+                <span>{h}</span>
+              </li>
+            ))}
+          </ul>
+        )}
 
         {/* Technologies */}
         <div className="flex flex-wrap gap-2 mb-6">
@@ -111,7 +136,10 @@ const ProjectCard = ({ project, index }: { project: typeof portfolioData.project
 
         {/* Action Buttons */}
         <div className="flex flex-col sm:flex-row gap-4">
+          {project.demoUrl && project.demoUrl !== '#' && (
           <motion.a
+            target="_blank"
+            rel="noopener noreferrer"
             href={project.demoUrl}
             className="flex items-center justify-center gap-2 px-6 py-3 bg-gradient-to-r from-white via-white/80 to-white/60 rounded-full font-medium hover:shadow-lg hover:shadow-white/20 transition-all text-black"
             whileHover={{ scale: 1.05 }}
@@ -123,7 +151,11 @@ const ProjectCard = ({ project, index }: { project: typeof portfolioData.project
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M2.458 12C3.732 7.943 7.523 5 12 5c4.478 0 8.268 2.943 9.542 7-1.274 4.057-5.064 7-9.542 7-4.477 0-8.268-2.943-9.542-7z" />
             </svg>
           </motion.a>
+          )}
+          {project.sourceUrl && project.sourceUrl !== '#' && (
           <motion.a
+            target="_blank"
+            rel="noopener noreferrer"
             href={project.sourceUrl}
             className="flex items-center justify-center gap-2 px-6 py-3 glass rounded-full font-medium hover:bg-white/10 transition-all"
             whileHover={{ scale: 1.05 }}
@@ -134,6 +166,7 @@ const ProjectCard = ({ project, index }: { project: typeof portfolioData.project
               <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M10 20l4-16m4 4l4 4-4 4M6 16l-4-4 4-4" />
             </svg>
           </motion.a>
+          )}
         </div>
       </div>
 
@@ -153,6 +186,7 @@ const Projects = () => {
   const sectionRef = useRef(null)
   const isInView = useInView(sectionRef, { once: true, margin: '-100px' })
 
+  const studioProjects = portfolioData.projects.filter(p => p.category === 'studio')
   const personalProjects = portfolioData.projects.filter(p => p.category === 'personal')
   const companyProjects = portfolioData.projects.filter(p => p.category === 'company')
 
@@ -205,6 +239,33 @@ const Projects = () => {
           </p>
         </motion.div>
 
+        {/* Studio Projects Section */}
+        {studioProjects.length > 0 && (
+          <div className="mb-16">
+            <motion.div
+              initial={{ opacity: 0, y: 20 }}
+              animate={isInView ? { opacity: 1, y: 0 } : { opacity: 0, y: 20 }}
+              transition={{ duration: 0.6, delay: 0.1 }}
+              className="mb-8"
+            >
+              <h3 className="text-2xl sm:text-3xl font-bold mb-2 flex items-center gap-3">
+                <span className="text-gradient">Studio &amp; Client Projects</span>
+                <span className="px-3 py-1 bg-white/15 text-white border border-white/30 rounded-full text-sm font-semibold">
+                  {studioProjects.length}
+                </span>
+              </h3>
+              <p className="text-tertiary">
+                Apps and web apps I built end to end for clients, from design to launch
+              </p>
+            </motion.div>
+            <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
+              {studioProjects.map((project, index) => (
+                <ProjectCard key={project.title} project={project} index={index % 3} />
+              ))}
+            </div>
+          </div>
+        )}
+
         {/* Personal Projects Section */}
         {personalProjects.length > 0 && (
           <div className="mb-16">
@@ -226,7 +287,7 @@ const Projects = () => {
             </motion.div>
             <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
               {personalProjects.map((project, index) => (
-                <ProjectCard key={project.title} project={project} index={index} />
+                <ProjectCard key={project.title} project={project} index={index % 3} />
               ))}
             </div>
           </div>
@@ -253,7 +314,7 @@ const Projects = () => {
             </motion.div>
             <div className="grid grid-cols-1 lg:grid-cols-2 xl:grid-cols-3 gap-6 sm:gap-8">
               {companyProjects.map((project, index) => (
-                <ProjectCard key={project.title} project={project} index={personalProjects.length + index} />
+                <ProjectCard key={project.title} project={project} index={index % 3} />
               ))}
             </div>
           </div>
